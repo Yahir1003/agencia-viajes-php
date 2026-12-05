@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promociones de Viaje en México — Viajes Cósmicos</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='%23ffffff' d='M46 18L16 30l11 5 5 11 14-28zm-15 16l-7-3 15-6-8 9zm3 2l9-8-4 15-5-7z'/%3E%3C/svg%3E">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px 70px;
+            color: #1e1b4b;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(99, 102, 241, 0.16), transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.14), transparent 45%),
+                linear-gradient(160deg, #f8fafc 0%, #eef2ff 55%, #f5f3ff 100%);
+            line-height: 1.65;
+        }
+
+        .contenedor {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .encabezado-pagina {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .etiqueta-marca {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #4f46e5;
+            background: #eef2ff;
+            border: 1px solid rgba(79, 70, 229, 0.18);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .encabezado-pagina h1 {
+            margin: 0 0 8px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #1e1b4b;
+        }
+
+        .encabezado-pagina p {
+            margin: 0 auto;
+            max-width: 680px;
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        .promos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .promo-card {
+            background: #ffffff;
+            border-radius: 22px;
+            border: 2px solid rgba(99, 102, 241, 0.14);
+            box-shadow: 0 18px 40px rgba(30, 27, 75, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .promo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(30, 27, 75, 0.12);
+        }
+
+        .promo-card.seleccionado {
+            border-color: #4f46e5;
+            box-shadow: 0 22px 46px rgba(79, 70, 229, 0.18), 0 0 0 4px rgba(99, 102, 241, 0.16);
+        }
+
+        .banner-promo {
+            padding: 20px 22px;
+            color: #ffffff;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .promo-black-friday {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #b91c1c 100%);
+        }
+
+        .promo-escapada {
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 55%, #7c3aed 100%);
+        }
+
+        .promo-puentes {
+            background: linear-gradient(135deg, #b45309 0%, #d97706 55%, #ea580c 100%);
+        }
+
+        .promo-anticipado {
+            background: linear-gradient(135deg, #0d9488 0%, #059669 55%, #0284c7 100%);
+        }
+
+        .badge-descuento {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #0f172a;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .etiqueta-evento {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            opacity: 0.92;
+        }
+
+        .promo-cuerpo {
+            padding: 22px 24px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .promo-cuerpo h3 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+            color: #312e81;
+        }
+
+        .promo-cuerpo p {
+            margin: 0 0 14px;
+            color: #334155;
+            font-size: 0.95rem;
+            flex: 1;
+        }
+
+        .vigencia {
+            font-size: 0.82rem;
+            color: #64748b;
+            margin-bottom: 14px;
+        }
+
+        .pie-promo {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .precio-antes {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+
+        .precio-ahora {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1e1b4b;
+        }
+
+        .btn-elegir {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+            border-radius: 11px;
+            background: #eef2ff;
+            color: #4338ca;
+            transition: all 0.18s ease;
+        }
+
+        .promo-card.seleccionado .btn-elegir {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+        }
+
+        .panel-compra {
+            margin-top: 38px;
+            background: #ffffff;
+            border-radius: 22px;
+            border: 1px solid rgba(99, 102, 241, 0.18);
+            box-shadow: 0 20px 44px rgba(30, 27, 75, 0.09);
+            padding: 26px 28px;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .panel-compra h2 {
+            margin: 0 0 6px;
+            font-size: 1.25rem;
+        }
+
+        .panel-compra .subtexto {
+            margin: 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .control-viajeros label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .control-viajeros input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+        }
+
+        .resumen-total {
+            text-align: right;
+        }
+
+        .total-valor {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #4338ca;
+            margin: 2px 0 10px;
+        }
+
+        .btn-comprar {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.96rem;
+            padding: 12px 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+        }
+
+        .btn-comprar:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .modal-checkout {
+            display: none;
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .modal-checkout.activo {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #1e1b4b;
+            background: #ffffff;
+        }
+
+        .confirmacion {
+            display: none;
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+
+        .confirmacion.visible {
+            display: block;
+        }
+
+        .acciones-pie {
+            margin-top: 34px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-enlace {
+            text-decoration: none;
+            background: #ffffff;
+            color: #4338ca;
+            border: 1px solid rgba(79, 70, 229, 0.25);
+            font-weight: 600;
+            font-size: 0.96rem;
+            padding: 11px 20px;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .panel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resumen-total {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="encabezado-pagina">
+            <span class="etiqueta-marca">Viajes Cósmicos · Ofertas Especiales</span>
+            <h1>Promociones de Viaje en México</h1>
+            <p>Aprovecha descuentos de temporada como Black Friday, escapadas de fin de semana y tarifas especiales en destinos de México.</p>
+        </div>
+
+        <section class="promos-grid">
+            <!-- 1. Black Friday -->
+            <article class="promo-card" data-nombre="Black Friday — Cancún y Riviera Maya" data-precio="5850" data-dias="4 días / 3 noches">
+                <div class="banner-promo promo-black-friday">
+                    <span class="badge-descuento">25% OFF</span>
+                    <span class="etiqueta-evento">Black Friday · Destinos México</span>
+                </div>
+                <div class="promo-cuerpo">
+                    <h3>Black Friday en Cancún</h3>
+                    <p>Tarifa especial de Black Friday con hospedaje, traslados y acceso a tour de cenotes en Quintana Roo.</p>
+                    <div class="vigencia">Vigencia: Fin de semana de Black Friday</div>
+                    <div class="pie-promo">
+                        <div>
+                            <div class="precio-antes">$7,800 MXN</div>
+                            <div class="precio-ahora">$5,850 MXN</div>
+                        </div>
+                        <button type="button" class="btn-elegir">Elegir promo</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. Escapada Cultural -->
+            <article class="promo-card" data-nombre="Oferta de Temporada — Ciudad de México y Oaxaca" data-precio="4590" data-dias="3 días / 2 noches">
+                <div class="banner-promo promo-escapada">
+                    <span class="badge-descuento">15% OFF</span>
+                    <span class="etiqueta-evento">Temporada Especial · Centro y Sur</span>
+                </div>
+                <div class="promo-cuerpo">
+                    <h3>Escapada Cultural CDMX / Oaxaca</h3>
+                    <p>Descuento de temporada en recorridos históricos, museos y experiencias gastronómicas en el corazón de México.</p>
+                    <div class="vigencia">Vigencia: Sujeto a disponibilidad</div>
+                    <div class="pie-promo">
+                        <div>
+                            <div class="precio-antes">$5,400 MXN</div>
+                            <div class="precio-ahora">$4,590 MXN</div>
+                        </div>
+                        <button type="button" class="btn-elegir">Elegir promo</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. Fin de Semana / Puentes -->
+            <article class="promo-card" data-nombre="Promo Fin de Semana — Puerto Vallarta o San Miguel" data-precio="4990" data-dias="3 días / 2 noches">
+                <div class="banner-promo promo-puentes">
+                    <span class="badge-descuento">20% OFF</span>
+                    <span class="etiqueta-evento">Puentes y Fines de Semana</span>
+                </div>
+                <div class="promo-cuerpo">
+                    <h3>Fin de Semana en Vallarta o San Miguel</h3>
+                    <p>Escápate de jueves a domingo con tarifa promocional en hotel céntrico y desayuno incluido.</p>
+                    <div class="vigencia">Vigencia: Salidas de jueves a domingo</div>
+                    <div class="pie-promo">
+                        <div>
+                            <div class="precio-antes">$6,238 MXN</div>
+                            <div class="precio-ahora">$4,990 MXN</div>
+                        </div>
+                        <button type="button" class="btn-elegir">Elegir promo</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. Reserva Anticipada -->
+            <article class="promo-card" data-nombre="Reserva Anticipada — Los Cabos" data-precio="7600" data-dias="4 días / 3 noches">
+                <div class="banner-promo promo-anticipado">
+                    <span class="badge-descuento">20% OFF</span>
+                    <span class="etiqueta-evento">Reserva Anticipada · Pacífico</span>
+                </div>
+                <div class="promo-cuerpo">
+                    <h3>Anticipada en Los Cabos</h3>
+                    <p>Aparta con anticipación tu viaje a Baja California Sur y asegura precio preferencial con cancelación flexible.</p>
+                    <div class="vigencia">Vigencia: Reservando con 30 días de anticipación</div>
+                    <div class="pie-promo">
+                        <div>
+                            <div class="precio-antes">$9,500 MXN</div>
+                            <div class="precio-ahora">$7,600 MXN</div>
+                        </div>
+                        <button type="button" class="btn-elegir">Elegir promo</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel-compra">
+            <div class="panel-grid">
+                <div>
+                    <h2 id="titulo-promo">Ninguna promoción seleccionada</h2>
+                    <p class="subtexto" id="detalle-promo">Selecciona una promoción (como Black Friday) para calcular tu precio final.</p>
+                </div>
+                <div class="control-viajeros">
+                    <label for="viajeros-promo">Número de viajeros</label>
+                    <input type="number" id="viajeros-promo" min="1" max="15" value="2">
+                </div>
+                <div class="resumen-total">
+                    <small>Total promocional</small>
+                    <span class="total-valor" id="total-promo">$0 MXN</span>
+                    <button type="button" class="btn-comprar" id="btn-abrir-pago" disabled>Aprovechar promoción</button>
+                </div>
+            </div>
+
+            <div class="modal-checkout" id="modal-checkout">
+                <form id="form-pago-promo">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="nombre-viajero">Nombre completo</label>
+                            <input type="text" id="nombre-viajero" required placeholder="Ej. Yahir López">
+                        </div>
+                        <div class="campo">
+                            <label for="correo-viajero">Correo electrónico</label>
+                            <input type="email" id="correo-viajero" required placeholder="correo@ejemplo.com">
+                        </div>
+                        <div class="campo">
+                            <label for="fecha-salida">Fecha tentativa de salida</label>
+                            <input type="date" id="fecha-salida" required>
+                        </div>
+                        <div class="campo">
+                            <label for="metodo-pago">Método de pago (simulado)</label>
+                            <select id="metodo-pago">
+                                <option value="Tarjeta de crédito/débito">Tarjeta de crédito/débito</option>
+                                <option value="Transferencia SPEI">Transferencia SPEI</option>
+                                <option value="Pago en tienda / OXXO">Pago en tienda / OXXO</option>
+                            </select>
+                        </div>
+                        <div class="campo" id="campo-tarjeta">
+                            <label for="numero-tarjeta">Número de tarjeta de prueba</label>
+                            <input type="text" id="numero-tarjeta" maxlength="19" placeholder="4242 •••• •••• 4242">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-comprar" id="btn-confirmar-pago">Simular pago y guardar compra</button>
+                </form>
+
+                <div class="confirmacion" id="confirmacion-promo"></div>
+            </div>
+        </section>
+
+        <div class="acciones-pie">
+            <a href="destinos.html" class="btn-enlace">Ver todos los destinos</a>
+            <a href="paquetes.html" class="btn-enlace">Ver paquetes</a>
+            <a href="agencia_viajes.php" class="btn-enlace">← Volver al inicio</a>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const cards = document.querySelectorAll(".promo-card");
+            const titulo = document.getElementById("titulo-promo");
+            const detalle = document.getElementById("detalle-promo");
+            const viajerosInput = document.getElementById("viajeros-promo");
+            const totalEl = document.getElementById("total-promo");
+            const btnAbrirPago = document.getElementById("btn-abrir-pago");
+            const modalCheckout = document.getElementById("modal-checkout");
+            const formPago = document.getElementById("form-pago-promo");
+            const metodoPagoSelect = document.getElementById("metodo-pago");
+            const campoTarjeta = document.getElementById("campo-tarjeta");
+            const btnConfirmarPago = document.getElementById("btn-confirmar-pago");
+            const confirmacion = document.getElementById("confirmacion-promo");
+
+            let seleccionada = null;
+
+            function formatoMXN(num) {
+                return new Intl.NumberFormat("es-MX", {
+                    style: "currency",
+                    currency: "MXN",
+                    maximumFractionDigits: 0
+                }).format(num) + " MXN";
+            }
+
+            function actualizar() {
+                const viajeros = Math.max(1, parseInt(viajerosInput.value, 10) || 1);
+                viajerosInput.value = viajeros;
+
+                if (!seleccionada) {
+                    titulo.textContent = "Ninguna promoción seleccionada";
+                    detalle.textContent = "Selecciona una promoción (como Black Friday) para calcular tu precio final.";
+                    totalEl.textContent = "$0 MXN";
+                    btnAbrirPago.disabled = true;
+                    modalCheckout.classList.remove("activo");
+                    return;
+                }
+
+                titulo.textContent = seleccionada.nombre;
+                detalle.textContent = seleccionada.dias + " · " + formatoMXN(seleccionada.precio) + " por persona";
+                totalEl.textContent = formatoMXN(seleccionada.precio * viajeros);
+                btnAbrirPago.disabled = false;
+            }
+
+            metodoPagoSelect.addEventListener("change", () => {
+                campoTarjeta.style.display = metodoPagoSelect.value === "Tarjeta de crédito/débito" ? "" : "none";
+            });
+
+            cards.forEach((card) => {
+                const btn = card.querySelector(".btn-elegir");
+                const elegir = () => {
+                    cards.forEach((c) => {
+                        c.classList.remove("seleccionado");
+                        c.querySelector(".btn-elegir").textContent = "Elegir promo";
+                    });
+                    card.classList.add("seleccionado");
+                    btn.textContent = "Seleccionada ✓";
+                    seleccionada = {
+                        nombre: card.dataset.nombre,
+                        precio: Number(card.dataset.precio),
+                        dias: card.dataset.dias
+                    };
+                    confirmacion.classList.remove("visible");
+                    actualizar();
+                };
+
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    elegir();
+                });
+                card.addEventListener("click", elegir);
+            });
+
+            viajerosInput.addEventListener("input", actualizar);
+
+            btnAbrirPago.addEventListener("click", () => {
+                if (!seleccionada) return;
+                modalCheckout.classList.add("activo");
+                confirmacion.classList.remove("visible");
+                document.getElementById("nombre-viajero").focus();
+            });
+
+            formPago.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (!seleccionada) return;
+
+                const nombre = document.getElementById("nombre-viajero").value.trim();
+                const correo = document.getElementById("correo-viajero").value.trim();
+                const fecha = document.getElementById("fecha-salida").value;
+                const metodoPago = metodoPagoSelect.value;
+                const numeroTarjeta = document.getElementById("numero-tarjeta").value;
+                const viajeros = parseInt(viajerosInput.value, 10) || 1;
+
+                btnConfirmarPago.disabled = true;
+                btnConfirmarPago.textContent = "Procesando pago simulado...";
+
+                const datos = new FormData();
+                datos.append("tipo_item", "promocion");
+                datos.append("item_nombre", seleccionada.nombre);
+                datos.append("duracion", seleccionada.dias);
+                datos.append("precio_unitario", seleccionada.precio);
+                datos.append("num_viajeros", viajeros);
+                datos.append("nombre_viajero", nombre);
+                datos.append("correo_viajero", correo);
+                datos.append("fecha_salida", fecha);
+                datos.append("metodo_pago", metodoPago);
+                datos.append("numero_tarjeta", numeroTarjeta);
+
+                try {
+                    const resp = await fetch("procesar_compra.php", {
+                        method: "POST",
+                        body: datos
+                    });
+                    const data = await resp.json();
+
+                    if (!resp.ok || !data.ok) {
+                        confirmacion.style.background = "#fef2f2";
+                        confirmacion.style.borderColor = "#fca5a5";
+                        confirmacion.style.color = "#991b1b";
+                        confirmacion.innerHTML = "<strong>Error:</strong> " + (data.mensaje || "No se pudo guardar la compra.");
+                        confirmacion.classList.add("visible");
+                    } else {
+                        confirmacion.style.background = "#ecfdf5";
+                        confirmacion.style.borderColor = "#6ee7b7";
+                        confirmacion.style.color = "#065f46";
+                        confirmacion.innerHTML =
+                            "<strong>¡" + data.estado_pago + "!</strong> Folio: <strong>" + data.folio + "</strong><br>" +
+                            "Viajero: " + nombre + " (" + correo + ")<br>" +
+                            "Promoción: " + seleccionada.nombre + " (" + seleccionada.dias + ")<br>" +
+                            "Método: " + metodoPago + " · Viajeros: " + viajeros + " · Salida: " + fecha + "<br>" +
+                            "Total pagado: <strong>" + formatoMXN(data.total_pagado) + "</strong>";
+                        confirmacion.classList.add("visible");
+                    }
+                } catch (err) {
+                    confirmacion.style.background = "#fef2f2";
+                    confirmacion.style.borderColor = "#fca5a5";
+                    confirmacion.style.color = "#991b1b";
+                    confirmacion.innerHTML = "<strong>Error de conexión:</strong> Verifica que Apache y MySQL estén activos en XAMPP.";
+                    confirmacion.classList.add("visible");
+                } finally {
+                    btnConfirmarPago.disabled = false;
+                    btnConfirmarPago.textContent = "Simular pago y guardar compra";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

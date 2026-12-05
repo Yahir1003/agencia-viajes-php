@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paquetes de Viaje en México — Viajes Cósmicos</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath fill='%23ffffff' d='M46 18L16 30l11 5 5 11 14-28zm-15 16l-7-3 15-6-8 9zm3 2l9-8-4 15-5-7z'/%3E%3C/svg%3E">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            padding: 40px 20px 70px;
+            color: #1e1b4b;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(99, 102, 241, 0.16), transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.14), transparent 45%),
+                linear-gradient(160deg, #f8fafc 0%, #eef2ff 55%, #f5f3ff 100%);
+            line-height: 1.65;
+        }
+
+        .contenedor {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        .encabezado-pagina {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .etiqueta-marca {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #4f46e5;
+            background: #eef2ff;
+            border: 1px solid rgba(79, 70, 229, 0.18);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        .encabezado-pagina h1 {
+            margin: 0 0 8px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #1e1b4b;
+        }
+
+        .encabezado-pagina p {
+            margin: 0 auto;
+            max-width: 680px;
+            color: #475569;
+            font-size: 1rem;
+        }
+
+        .paquetes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 28px;
+        }
+
+        .paquete-card {
+            background: #ffffff;
+            border-radius: 22px;
+            border: 2px solid rgba(99, 102, 241, 0.14);
+            box-shadow: 0 18px 40px rgba(30, 27, 75, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .paquete-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px rgba(30, 27, 75, 0.12);
+        }
+
+        .paquete-card.seleccionado {
+            border-color: #4f46e5;
+            box-shadow: 0 22px 46px rgba(79, 70, 229, 0.18), 0 0 0 4px rgba(99, 102, 241, 0.16);
+        }
+
+        .banner-ruta {
+            padding: 20px 22px;
+            color: #ffffff;
+            min-height: 145px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .ruta-cancun-vallarta {
+            background: linear-gradient(135deg, #0284c7 0%, #0d9488 55%, #f59e0b 100%);
+        }
+
+        .ruta-cdmx-oaxaca {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #d97706 100%);
+        }
+
+        .ruta-cabos-sma {
+            background: linear-gradient(135deg, #be185d 0%, #2563eb 60%, #06b6d4 100%);
+        }
+
+        .etiqueta-duracion {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(15, 23, 42, 0.55);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .etiqueta-ruta {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            opacity: 0.92;
+        }
+
+        .paquete-cuerpo {
+            padding: 22px 24px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .paquete-cuerpo h3 {
+            margin: 0 0 10px;
+            font-size: 1.3rem;
+            color: #312e81;
+        }
+
+        .paquete-cuerpo p {
+            margin: 0 0 14px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+
+        .incluye-lista {
+            margin: 0 0 18px;
+            padding-left: 18px;
+            color: #475569;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .incluye-lista li {
+            margin-bottom: 4px;
+        }
+
+        .pie-paquete {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .precio-paquete {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #1e1b4b;
+        }
+
+        .btn-elegir {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 16px;
+            border-radius: 11px;
+            background: #eef2ff;
+            color: #4338ca;
+            transition: all 0.18s ease;
+        }
+
+        .paquete-card.seleccionado .btn-elegir {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+        }
+
+        .panel-compra {
+            margin-top: 38px;
+            background: #ffffff;
+            border-radius: 22px;
+            border: 1px solid rgba(99, 102, 241, 0.18);
+            box-shadow: 0 20px 44px rgba(30, 27, 75, 0.09);
+            padding: 26px 28px;
+        }
+
+        .panel-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.8fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .panel-compra h2 {
+            margin: 0 0 6px;
+            font-size: 1.25rem;
+        }
+
+        .panel-compra .subtexto {
+            margin: 0;
+            color: #475569;
+            font-size: 0.95rem;
+        }
+
+        .control-viajeros label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .control-viajeros input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+        }
+
+        .resumen-total {
+            text-align: right;
+        }
+
+        .total-valor {
+            display: block;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #4338ca;
+            margin: 2px 0 10px;
+        }
+
+        .btn-comprar {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.96rem;
+            padding: 12px 22px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: #ffffff;
+        }
+
+        .btn-comprar:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .modal-checkout {
+            display: none;
+            margin-top: 24px;
+            padding-top: 22px;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .modal-checkout.activo {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #1e1b4b;
+            background: #ffffff;
+        }
+
+        .confirmacion {
+            display: none;
+            margin-top: 18px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+
+        .confirmacion.visible {
+            display: block;
+        }
+
+        .acciones-pie {
+            margin-top: 34px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .btn-enlace {
+            text-decoration: none;
+            background: #ffffff;
+            color: #4338ca;
+            border: 1px solid rgba(79, 70, 229, 0.25);
+            font-weight: 600;
+            font-size: 0.96rem;
+            padding: 11px 20px;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .panel-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resumen-total {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <div class="encabezado-pagina">
+            <span class="etiqueta-marca">Viajes Cósmicos · Rutas en México</span>
+            <h1>Paquetes de Destinos en México</h1>
+            <p>Combina dos destinos emblemáticos de México en un solo paquete con vuelos nacionales, hospedaje y traslados.</p>
+        </div>
+
+        <section class="paquetes-grid">
+            <!-- Paquete 1: Cancún a Puerto Vallarta -->
+            <article class="paquete-card" data-nombre="Cancún → Puerto Vallarta" data-precio="14900" data-dias="7 días / 6 noches">
+                <div class="banner-ruta ruta-cancun-vallarta">
+                    <span class="etiqueta-duracion">7 días / 6 noches</span>
+                    <span class="etiqueta-ruta">Caribe Mexicano a Pacífico</span>
+                </div>
+                <div class="paquete-cuerpo">
+                    <h3>Cancún a Puerto Vallarta</h3>
+                    <p>Disfruta 3 noches en las playas turquesa de Cancún y conecta hacia Puerto Vallarta para 3 noches entre el malecón, Sierra Madre y Bahía de Banderas.</p>
+                    <ul class="incluye-lista">
+                        <li>Vuelo redondo nacional (Cancún – Puerto Vallarta)</li>
+                        <li>3 noches en Cancún + 3 noches en Puerto Vallarta</li>
+                        <li>Traslados aeropuerto – hotel – aeropuerto</li>
+                    </ul>
+                    <div class="pie-paquete">
+                        <div>
+                            <small class="text-muted">Por persona</small>
+                            <div class="precio-paquete">$14,900 MXN</div>
+                        </div>
+                        <button type="button" class="btn-elegir">Seleccionar paquete</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Paquete 2: Ciudad de México a Oaxaca -->
+            <article class="paquete-card" data-nombre="Ciudad de México → Oaxaca" data-precio="9800" data-dias="6 días / 5 noches">
+                <div class="banner-ruta ruta-cdmx-oaxaca">
+                    <span class="etiqueta-duracion">6 días / 5 noches</span>
+                    <span class="etiqueta-ruta">Centro a Sur de México</span>
+                </div>
+                <div class="paquete-cuerpo">
+                    <h3>Ciudad de México a Oaxaca</h3>
+                    <p>Recorre museos, barrios históricos y gastronomía de la CDMX y continúa hacia Oaxaca de Juárez para conocer su cultura, mezcal y zonas arqueológicas.</p>
+                    <ul class="incluye-lista">
+                        <li>Vuelo o traslado terrestre ejecutivo entre ciudades</li>
+                        <li>5 noches de hospedaje en zonas céntricas</li>
+                        <li>Recorrido guiado por centro histórico y miradores</li>
+                    </ul>
+                    <div class="pie-paquete">
+                        <div>
+                            <small class="text-muted">Por persona</small>
+                            <div class="precio-paquete">$9,800 MXN</div>
+                        </div>
+                        <button type="button" class="btn-elegir">Seleccionar paquete</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Paquete 3: Los Cabos a San Miguel de Allende -->
+            <article class="paquete-card" data-nombre="Los Cabos → San Miguel de Allende" data-precio="13400" data-dias="6 días / 5 noches">
+                <div class="banner-ruta ruta-cabos-sma">
+                    <span class="etiqueta-duracion">6 días / 5 noches</span>
+                    <span class="etiqueta-ruta">Baja California Sur a Guanajuato</span>
+                </div>
+                <div class="paquete-cuerpo">
+                    <h3>Los Cabos a San Miguel de Allende</h3>
+                    <p>Combina los paisajes costeros y desérticos de Los Cabos con el encanto colonial, arte y terrazas de San Miguel de Allende.</p>
+                    <ul class="incluye-lista">
+                        <li>Vuelo nacional de conexión con equipaje incluido</li>
+                        <li>5 noches de hotel con desayuno</li>
+                        <li>Paseo panorámico por el Arco y centro histórico</li>
+                    </ul>
+                    <div class="pie-paquete">
+                        <div>
+                            <small class="text-muted">Por persona</small>
+                            <div class="precio-paquete">$13,400 MXN</div>
+                        </div>
+                        <button type="button" class="btn-elegir">Seleccionar paquete</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel-compra">
+            <div class="panel-grid">
+                <div>
+                    <h2 id="titulo-paquete">Ningún paquete seleccionado</h2>
+                    <p class="subtexto" id="detalle-paquete">Elige un paquete en México (por ejemplo, Cancún a Puerto Vallarta) para calcular tu total.</p>
+                </div>
+                <div class="control-viajeros">
+                    <label for="viajeros-paquete">Número de viajeros</label>
+                    <input type="number" id="viajeros-paquete" min="1" max="15" value="2">
+                </div>
+                <div class="resumen-total">
+                    <small>Total estimado</small>
+                    <span class="total-valor" id="total-paquete">$0 MXN</span>
+                    <button type="button" class="btn-comprar" id="btn-abrir-pago" disabled>Comprar paquete</button>
+                </div>
+            </div>
+
+            <div class="modal-checkout" id="modal-checkout">
+                <form id="form-pago-paquete">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="nombre-viajero">Nombre completo</label>
+                            <input type="text" id="nombre-viajero" required placeholder="Ej. Yahir López">
+                        </div>
+                        <div class="campo">
+                            <label for="correo-viajero">Correo electrónico</label>
+                            <input type="email" id="correo-viajero" required placeholder="correo@ejemplo.com">
+                        </div>
+                        <div class="campo">
+                            <label for="fecha-salida">Fecha tentativa de salida</label>
+                            <input type="date" id="fecha-salida" required>
+                        </div>
+                        <div class="campo">
+                            <label for="metodo-pago">Método de pago (simulado)</label>
+                            <select id="metodo-pago">
+                                <option value="Tarjeta de crédito/débito">Tarjeta de crédito/débito</option>
+                                <option value="Transferencia SPEI">Transferencia SPEI</option>
+                                <option value="Pago en tienda / OXXO">Pago en tienda / OXXO</option>
+                            </select>
+                        </div>
+                        <div class="campo" id="campo-tarjeta">
+                            <label for="numero-tarjeta">Número de tarjeta de prueba</label>
+                            <input type="text" id="numero-tarjeta" maxlength="19" placeholder="4242 •••• •••• 4242">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-comprar" id="btn-confirmar-pago">Simular pago y guardar compra</button>
+                </form>
+
+                <div class="confirmacion" id="confirmacion-paquete"></div>
+            </div>
+        </section>
+
+        <div class="acciones-pie">
+            <a href="destinos.html" class="btn-enlace">Ver destinos individuales</a>
+            <a href="agencia_viajes.php" class="btn-enlace">← Volver al inicio</a>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const cards = document.querySelectorAll(".paquete-card");
+            const titulo = document.getElementById("titulo-paquete");
+            const detalle = document.getElementById("detalle-paquete");
+            const viajerosInput = document.getElementById("viajeros-paquete");
+            const totalEl = document.getElementById("total-paquete");
+            const btnAbrirPago = document.getElementById("btn-abrir-pago");
+            const modalCheckout = document.getElementById("modal-checkout");
+            const formPago = document.getElementById("form-pago-paquete");
+            const metodoPagoSelect = document.getElementById("metodo-pago");
+            const campoTarjeta = document.getElementById("campo-tarjeta");
+            const btnConfirmarPago = document.getElementById("btn-confirmar-pago");
+            const confirmacion = document.getElementById("confirmacion-paquete");
+
+            let seleccionado = null;
+
+            function formatoMXN(num) {
+                return new Intl.NumberFormat("es-MX", {
+                    style: "currency",
+                    currency: "MXN",
+                    maximumFractionDigits: 0
+                }).format(num) + " MXN";
+            }
+
+            function actualizar() {
+                const viajeros = Math.max(1, parseInt(viajerosInput.value, 10) || 1);
+                viajerosInput.value = viajeros;
+
+                if (!seleccionado) {
+                    titulo.textContent = "Ningún paquete seleccionado";
+                    detalle.textContent = "Elige un paquete en México (por ejemplo, Cancún a Puerto Vallarta) para calcular tu total.";
+                    totalEl.textContent = "$0 MXN";
+                    btnAbrirPago.disabled = true;
+                    modalCheckout.classList.remove("activo");
+                    return;
+                }
+
+                titulo.textContent = "Paquete: " + seleccionado.nombre;
+                detalle.textContent = seleccionado.dias + " · " + formatoMXN(seleccionado.precio) + " por persona";
+                totalEl.textContent = formatoMXN(seleccionado.precio * viajeros);
+                btnAbrirPago.disabled = false;
+            }
+
+            metodoPagoSelect.addEventListener("change", () => {
+                campoTarjeta.style.display = metodoPagoSelect.value === "Tarjeta de crédito/débito" ? "" : "none";
+            });
+
+            cards.forEach((card) => {
+                const btn = card.querySelector(".btn-elegir");
+                const elegir = () => {
+                    cards.forEach((c) => {
+                        c.classList.remove("seleccionado");
+                        c.querySelector(".btn-elegir").textContent = "Seleccionar paquete";
+                    });
+                    card.classList.add("seleccionado");
+                    btn.textContent = "Seleccionado ✓";
+                    seleccionado = {
+                        nombre: card.dataset.nombre,
+                        precio: Number(card.dataset.precio),
+                        dias: card.dataset.dias
+                    };
+                    confirmacion.classList.remove("visible");
+                    actualizar();
+                };
+
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    elegir();
+                });
+                card.addEventListener("click", elegir);
+            });
+
+            viajerosInput.addEventListener("input", actualizar);
+
+            btnAbrirPago.addEventListener("click", () => {
+                if (!seleccionado) return;
+                modalCheckout.classList.add("activo");
+                confirmacion.classList.remove("visible");
+                document.getElementById("nombre-viajero").focus();
+            });
+
+            formPago.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (!seleccionado) return;
+
+                const nombre = document.getElementById("nombre-viajero").value.trim();
+                const correo = document.getElementById("correo-viajero").value.trim();
+                const fecha = document.getElementById("fecha-salida").value;
+                const metodoPago = metodoPagoSelect.value;
+                const numeroTarjeta = document.getElementById("numero-tarjeta").value;
+                const viajeros = parseInt(viajerosInput.value, 10) || 1;
+
+                btnConfirmarPago.disabled = true;
+                btnConfirmarPago.textContent = "Procesando pago simulado...";
+
+                const datos = new FormData();
+                datos.append("tipo_item", "paquete");
+                datos.append("item_nombre", seleccionado.nombre);
+                datos.append("duracion", seleccionado.dias);
+                datos.append("precio_unitario", seleccionado.precio);
+                datos.append("num_viajeros", viajeros);
+                datos.append("nombre_viajero", nombre);
+                datos.append("correo_viajero", correo);
+                datos.append("fecha_salida", fecha);
+                datos.append("metodo_pago", metodoPago);
+                datos.append("numero_tarjeta", numeroTarjeta);
+
+                try {
+                    const resp = await fetch("procesar_compra.php", {
+                        method: "POST",
+                        body: datos
+                    });
+                    const data = await resp.json();
+
+                    if (!resp.ok || !data.ok) {
+                        confirmacion.style.background = "#fef2f2";
+                        confirmacion.style.borderColor = "#fca5a5";
+                        confirmacion.style.color = "#991b1b";
+                        confirmacion.innerHTML = "<strong>Error:</strong> " + (data.mensaje || "No se pudo guardar la compra.");
+                        confirmacion.classList.add("visible");
+                    } else {
+                        confirmacion.style.background = "#ecfdf5";
+                        confirmacion.style.borderColor = "#6ee7b7";
+                        confirmacion.style.color = "#065f46";
+                        confirmacion.innerHTML =
+                            "<strong>¡" + data.estado_pago + "!</strong> Folio: <strong>" + data.folio + "</strong><br>" +
+                            "Viajero: " + nombre + " (" + correo + ")<br>" +
+                            "Paquete: " + seleccionado.nombre + " (" + seleccionado.dias + ")<br>" +
+                            "Método: " + metodoPago + " · Viajeros: " + viajeros + " · Salida: " + fecha + "<br>" +
+                            "Total pagado: <strong>" + formatoMXN(data.total_pagado) + "</strong>";
+                        confirmacion.classList.add("visible");
+                    }
+                } catch (err) {
+                    confirmacion.style.background = "#fef2f2";
+                    confirmacion.style.borderColor = "#fca5a5";
+                    confirmacion.style.color = "#991b1b";
+                    confirmacion.innerHTML = "<strong>Error de conexión:</strong> Verifica que Apache y MySQL estén activos en XAMPP.";
+                    confirmacion.classList.add("visible");
+                } finally {
+                    btnConfirmarPago.disabled = false;
+                    btnConfirmarPago.textContent = "Simular pago y guardar compra";
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
